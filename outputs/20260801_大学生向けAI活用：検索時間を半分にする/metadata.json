@@ -1,0 +1,10 @@
+{
+  "thumbnail": {
+    "generated_at": "2026-08-02T08:17:42.622969",
+    "api": "FAL.ai",
+    "model": "fal-ai/flux/schnell",
+    "prompt": "Modern social media thumbnail for Japanese Gen-Z university students. Bold Japanese text in center: '検索時間、半分になった話。'. Vibrant red to orange gradient background (#C0392B to #E67E22), dark glassmorphism card with neon glow, white bold typography with drop shadow. 16:9 landscape format, minimalist layout, premium Z-generation aesthetic. No people, no faces. High contrast, eye-catching design.",
+    "file": "thumbnail.png"
+  },
+  "theme": "検索時間、半分になった話。"
+}

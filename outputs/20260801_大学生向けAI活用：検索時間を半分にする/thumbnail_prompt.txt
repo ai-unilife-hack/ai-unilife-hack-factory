@@ -1,0 +1,13 @@
+Create a modern, clean thumbnail design targeting Gen Z college students, optimized for a note.com article cover (16:9 ratio).
+
+Style: Minimalist modern flat design with subtle gradient, tech-savvy and youthful aesthetic, mobile-first social media friendly look.
+
+Text overlay (Japanese, bold typography, centered): "検索時間、半分になった話。"
+
+Color palette: deep blue to indigo gradient background, accent neon green highlights on key text/icons, white bold typography for contrast, soft glow effects around accent elements.
+
+Composition: Bold Japanese typography centered/upper-middle area, small AI chat bubble icon or magnifying glass with clock icon in bottom corner symbolizing "faster search", clean negative space around text for readability, subtle geometric shapes or grid lines in background suggesting digital/tech theme.
+
+Additional elements: small icon representing "AI assistant" (simple sparkle or chat icon), subtle particle or light streak effects for dynamic feel.
+
+Negative prompt: no cluttered background, no stock-photo style human faces, no low contrast text, no overly corporate/formal look, no outdated tech aesthetics (no green matrix code style), no blurry text, no excessive text (keep under 20 Japanese characters), avoid dark muddy colors, no childish cartoon style.

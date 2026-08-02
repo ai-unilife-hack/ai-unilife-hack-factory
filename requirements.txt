@@ -1,0 +1,7 @@
+anthropic
+requests
+python-dotenv
+exa_py
+fal-client
+google-genai
+playwright

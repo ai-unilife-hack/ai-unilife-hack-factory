@@ -1,0 +1,88 @@
+{
+  "writing_rules": [
+    {
+      "id": "golden_composition_rules_v1",
+      "type": "FIXED_RULE",
+      "label": "Note執筆・黄金構成ルール（蒼）",
+      "registered_at": "2026-08-02T10:18:00+09:00",
+      "description": "Z世代人生攻略法｜蒼(あお) の Note 記事初稿生成に必ず適用する絶対ルール。差分学習ルールより優先される。",
+      "rules": {
+        "forbidden_expressions": [
+          "【無料公開パート】",
+          "【有料公開パート】",
+          "※【無料公開パート】",
+          "※【有料公開パート】"
+        ],
+        "forbidden_instruction": "本文中に 『【無料公開パート】』 や 『【有料公開パート】』 などのメタ的な区切りラベル文字列を絶対に出力しないでください。",
+        "article_flow": {
+          "label": "導入から本文への構成フロー",
+          "steps": [
+            {
+              "step": 1,
+              "name": "導入（共感パート）",
+              "instruction": "大学生のリアルな課題・失敗体験から入る。読者が「わかる…」と思える具体的なシーン描写で開始する。"
+            },
+            {
+              "step": 2,
+              "name": "自己紹介・前置き",
+              "instruction": "導入の直後に必ず以下の形式で自己紹介を入れる。",
+              "required_template": "お疲れ様です。蒼（あお）と申します。この記事では、私が実際に使って課題を解決した[この記事で得られるメリット]をお話しします。",
+              "note": "[この記事で得られるメリット] は記事テーマに合わせた具体的な内容に置き換える。"
+            },
+            {
+              "step": 3,
+              "name": "目次見出し",
+              "instruction": "自己紹介の直後に目次見出しを配置する。見出しタイトルは必ず 『■ ここで私が伝えたいこと』 とすること。"
+            },
+            {
+              "step": 4,
+              "name": "本題・プロンプト・コツ・まとめ",
+              "instruction": "H3見出しを用いて本題、具体的なコピペ用プロンプト、蒼流の使い方のコツ3選、読者への応援メッセージ（まとめ）へと進む。"
+            }
+          ]
+        },
+        "article_ending": {
+          "label": "記事末尾（結び・格言・ハッシュタグ・SNSフッター）のフォーマット",
+          "required_elements": [
+            {
+              "order": 1,
+              "element": "まとめ文章",
+              "instruction": "読者への応援メッセージを含むまとめを書く。"
+            },
+            {
+              "order": 2,
+              "element": "区切り線",
+              "required_string": "---",
+              "instruction": "まとめ文章の直後に必ず区切り線 '---' を入れる。"
+            },
+            {
+              "order": 3,
+              "element": "署名",
+              "required_string": "蒼",
+              "instruction": "区切り線の下に署名として '蒼' と記載する。"
+            },
+            {
+              "order": 4,
+              "element": "偉人格言",
+              "instruction": "署名の下に、記事テーマにマッチした偉人・哲学者の格言を掲載する。",
+              "required_format": "\"[英語原文]\"\n「[日本語訳]」\n— [著者英語表記] （[著者カタカナ表記]）",
+              "example": "\"The secret of getting ahead is getting started.\"\n「前進する秘訣は、まず始めることだ。」\n— Mark Twain （マーク・トウェイン）"
+            },
+            {
+              "order": 5,
+              "element": "ハッシュタグ",
+              "instruction": "格言の直後に、テーマに関連するハッシュタグを5〜8個掲載する。",
+              "example": "#大学生 #大学生活 #就活 #AI活用 #プロンプト #効率化 #Claude"
+            },
+            {
+              "order": 6,
+              "element": "共通SNSプロフィール・全リンク集フッター",
+              "instruction": "ハッシュタグの直後に、必ず固定の共通SNSプロフィール・全リンク集フッターを出力する。",
+              "required_format": "**蒼（あお）**\n大学生活の時短・就活・副業・資格勉強法・資産形成術を発信中。\n\n▶ 蒼の公式SNS・まとめリンク集\n・lit.link (リンク集約): https://lit.link/ai_unilife_hack\n・X (旧Twitter): https://x.com/ai_unilife_hack\n・YouTube: https://www.youtube.com/@ai_unilife_hack\n・Instagram: https://www.instagram.com/ai_unilife_hack/\n・TikTok: https://www.tiktok.com/@ai_unilife_hack\n・Noteトップ: https://note.com/ai_unilife_hack"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

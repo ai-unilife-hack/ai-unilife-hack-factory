@@ -1,0 +1,13 @@
+Create a modern, clean, Gen-Z style thumbnail image for a Japanese note article about using AI for job-hunting entry sheets (ES).
+
+Style: Modern, minimalist, tech-savvy, appealing to Japanese university students (Gen Z), flat design mixed with subtle 3D elements, professional yet approachable.
+
+Text overlay (Japanese, must be rendered clearly, bold sans-serif font, max 20 characters): "通過率75%へ AI深掘り術"
+
+Color palette: deep navy blue gradient background, accent neon green highlights, white text with subtle glow effect, soft purple accent shadows.
+
+Composition: Bold typography centered in upper half of the frame, below it an icon or illustration of a chat bubble merging with a document/resume icon, subtle AI circuit-pattern texture in the background, clean negative space around text for readability, smartphone or laptop silhouette faintly visible at the bottom edge.
+
+Mood: confident, hopeful, energetic, trustworthy, professional but youthful.
+
+Negative prompt: no blurry text, no distorted Japanese characters, no cluttered background, no low contrast, no dark unreadable text, no stock-photo cliche business handshake, no overly corporate stiff imagery, no watermarks, no extra languages mixed incorrectly.
