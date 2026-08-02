@@ -1,0 +1,15 @@
+Modern, clean, Gen Z-oriented digital illustration for a Japanese Note article thumbnail about AI-powered studying.
+
+Style: Minimalist flat design mixed with soft 3D elements, trendy Japanese social-media aesthetic, high contrast, professional yet youthful energy.
+
+Composition: Bold Japanese typography centered, slightly tilted for dynamism. On one side, a stylized thick textbook/PDF stack transforming into glowing digital particles; on the other side, a smartphone or laptop screen showing a checklist/quiz interface with checkmarks. A subtle AI spark/glow icon connecting the two elements to represent transformation from "heavy textbook" to "smart quiz."
+
+Text overlay (Japanese, within image): "分厚い教科書が一瞬で問題集に"
+
+Color palette: Deep blue gradient background (#0A1F44 to #123C7A), accent neon green (#39FF88) for highlights and icons, white typography with soft glow effect, small pops of soft yellow for emphasis marks.
+
+Lighting: Soft glowing highlights around the AI spark and quiz interface, subtle drop shadows for depth.
+
+Mood: Motivational, smart, efficient, slightly futuristic but approachable for university students.
+
+Negative prompt: no blurry text, no distorted typography, no cluttered background, no low contrast, no photorealistic human faces, no watermark, no stock-photo look, no outdated 2000s clipart style, no excessive text overlapping.
