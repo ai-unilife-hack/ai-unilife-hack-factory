@@ -54,23 +54,27 @@ jobs:
         run: |
           playwright install chromium --with-deps
 
-      - name: Step 1: Run Phase A - Note Draft Generation
+      - name: "Step 1: Run Phase A - Note Draft Generation"
+        env:
+          INPUT_THEME: ${{ inputs.theme || github.event.inputs.theme }}
         run: |
-          if [ -n "${{ github.event.inputs.theme }}" ]; then
-            python scripts/daily_text_pipeline.py "${{ github.event.inputs.theme }}"
+          if [ -n "$INPUT_THEME" ]; then
+            python scripts/daily_text_pipeline.py "$INPUT_THEME"
           else
             python scripts/daily_text_pipeline.py
           fi
 
-      - name: Step 2: Generate Slide Thumbnail (HTML/Playwright)
+      - name: "Step 2: Generate Slide Thumbnail (HTML/Playwright)"
+        env:
+          INPUT_THEME: ${{ inputs.theme || github.event.inputs.theme }}
         run: |
-          if [ -n "${{ github.event.inputs.theme }}" ]; then
-            python scripts/generate_thumbnail.py "${{ github.event.inputs.theme }}"
+          if [ -n "$INPUT_THEME" ]; then
+            python scripts/generate_thumbnail.py "$INPUT_THEME"
           else
             python scripts/generate_thumbnail.py
           fi
 
-      - name: Step 3: Commit and Push Generated Outputs to Repository
+      - name: "Step 3: Commit and Push Generated Outputs to Repository"
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -82,7 +86,7 @@ jobs:
             git push
           fi
 
-      - name: Step 4: Notify Discord on Success
+      - name: "Step 4: Notify Discord on Success"
         if: success()
         run: |
           python -c "
@@ -105,7 +109,7 @@ jobs:
               requests.post(webhook_url, json=message)
           "
 
-      - name: Notify Discord on Failure
+      - name: "Step 5: Notify Discord on Failure"
         if: failure()
         run: |
           python -c "
