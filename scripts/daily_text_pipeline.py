@@ -382,21 +382,25 @@ def run_phase_b(theme: str, folder: str = None):
             print(f"  [ERROR] テーマ '{theme}' の出力フォルダが見つかりません。Phase A を先に実行してください。")
             sys.exit(1)
 
-    # note_final.md の存在確認
+    # note_final.md > note_draft.md の順でテキストを確定読み込み
     final_path = output_dir / "note_final.md"
-    if not final_path.exists():
-        print(f"  [ERROR] note_final.md が見つかりません: {final_path}")
-        print("  Note記事を確認・修正して投稿後、確定稿を note_final.md として保存してください。")
+    draft_path = output_dir / "note_draft.md"
+    
+    note_final_text = None
+    if final_path.exists():
+        note_final_text = final_path.read_text(encoding="utf-8")
+        print(f"  -> note_final.md を読み込みました ({len(note_final_text)} 文字)")
+    elif draft_path.exists():
+        note_final_text = draft_path.read_text(encoding="utf-8")
+        print(f"  [Fallback] note_final.md 未検出のため、note_draft.md を読み込みました ({len(note_final_text)} 文字)")
+    else:
+        print(f"  [ERROR] note_final.md / note_draft.md が見つかりません: {output_dir}")
         sys.exit(1)
 
-    note_final_text = final_path.read_text(encoding="utf-8")
-    print(f"  -> note_final.md 読み込み完了 ({len(note_final_text)} 文字)")
-
-    draft_path = output_dir / "note_draft.md"
     note_draft_text = None
     if draft_path.exists():
         note_draft_text = draft_path.read_text(encoding="utf-8")
-        print(f"  -> note_draft.md 読み込み完了 ({len(note_draft_text)} 文字)")
+        print(f"  -> note_draft.md (差分比較用) 読み込み完了 ({len(note_draft_text)} 文字)")
     else:
         print("  [WARN] note_draft.md が見つかりません。差分学習はスキップします。")
 

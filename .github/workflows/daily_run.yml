@@ -11,6 +11,9 @@ on:
         required: false
         default: ''
 
+permissions:
+  contents: write
+
 jobs:
   run-pipeline:
     runs-on: ubuntu-latest
@@ -28,6 +31,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Python 3.10
         uses: actions/setup-python@v5
@@ -44,7 +49,7 @@ jobs:
         run: |
           playwright install chromium --with-deps
 
-      - name: Run Phase A - Note Draft Generation
+      - name: Step 1: Run Phase A - Note Draft Generation
         run: |
           if [ -n "${{ github.event.inputs.theme }}" ]; then
             python scripts/daily_text_pipeline.py "${{ github.event.inputs.theme }}"
@@ -52,7 +57,7 @@ jobs:
             python scripts/daily_text_pipeline.py
           fi
 
-      - name: Generate Slide Thumbnail (HTML/Playwright)
+      - name: Step 2: Generate Slide Thumbnail (HTML/Playwright)
         run: |
           if [ -n "${{ github.event.inputs.theme }}" ]; then
             python scripts/generate_thumbnail.py "${{ github.event.inputs.theme }}"
@@ -60,15 +65,46 @@ jobs:
             python scripts/generate_thumbnail.py
           fi
 
-      - name: Auto Save Note Draft to Note.com
+      - name: Step 3: Commit and Push Generated Outputs to Repository
         run: |
-          python scripts/save_note_draft_playwright.py --headless
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outputs/
+          if git diff --staged --quiet; then
+            echo "No generated outputs to commit."
+          else
+            git commit -m "chore(auto): add generated note draft & thumbnail [skip ci]"
+            git push
+          fi
+
+      - name: Step 4: Notify Discord on Success
+        if: success()
+        run: |
+          python -c "
+          import os, requests
+          from datetime import datetime
+
+          webhook_url = os.environ.get('DISCORD_WEBHOOK_DAILY')
+          if webhook_url:
+              now_str = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+              repo = os.environ.get('GITHUB_REPOSITORY', 'Repository')
+              run_id = os.environ.get('GITHUB_RUN_ID', '')
+              run_url = f'https://github.com/{repo}/actions/runs/{run_id}'
+              
+              message = {
+                  'content': f'🤖 **【自動化】Note初稿 & サムネイル画像 生成完了** ({now_str})\n\n'
+                             f'クラウド上でのコンテンツ生成とリポジトリへの自動プッシュが完了しました！\n'
+                             f'手元で `git pull` を実行して原稿と画像を取り込んでください。\n\n'
+                             f'🔗 **GitHub Run Details**: {run_url}'
+              }
+              requests.post(webhook_url, json=message)
+          "
 
       - name: Notify Discord on Failure
         if: failure()
         run: |
           python -c "
-          import os, requests, json
+          import os, requests
           from datetime import datetime
 
           webhook_url = os.environ.get('DISCORD_WEBHOOK_ERROR')
